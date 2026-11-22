@@ -36,6 +36,7 @@ Für den Zugriff von unterwegs verwende ich Cloudflare Tunnel mit Cloudflare Acc
 - Zwei getrennte Kerberos-Probleme beim Domänenbeitritt untersucht und behoben.
 - Fernzugriff über Cloudflare und Cockpit eingerichtet, vom Schulungsstandort getestet und eine Anmeldeschleife untersucht.
 - Einen manuellen Betriebscheck dokumentiert.
+- Einen internen Nginx-Webserver mit Ansible bereitgestellt. Die Erstinstallation auf einer frischen Ubuntu-VM und die Wiederherstellung nach gezielten Änderungen habe ich geprüft.
 - Die DHCP-Rolle auf `dc01` eingerichtet und die libvirt-Netzdefinition für die Ablösung des bisherigen DHCP-Dienstes geändert.
 
 Diese Punkte beschreiben den jeweiligen dokumentierten Teststand. Sie ersetzen keine erneute Prüfung nach späteren Änderungen.
@@ -51,6 +52,7 @@ Diese Punkte beschreiben den jeweiligen dokumentierten Teststand. Sie ersetzen k
 - [`05-active-directory-linux-integration.md`](docs/05-active-directory-linux-integration.md) – Domänenbeitritt und gruppenbasierte Zugriffskontrolle auf der Linux-VM
 - [`06-fernzugriff-cloudflare.md`](docs/06-fernzugriff-cloudflare.md) – Fernzugriff, Tests, Fehlersuche und Grenzen der Absicherung
 - [`07-betriebscheck.md`](docs/07-betriebscheck.md) – manueller Betriebscheck und erster dokumentierter Teillauf
+- [`08-ansible-webserver.md`](docs/08-ansible-webserver.md) – Nginx mit Ansible bereitstellen und den gewünschten Zustand prüfen
 
 ### Troubleshooting
 
@@ -90,6 +92,7 @@ Ich nutze einen KI-Assistenten für Erklärungen, die Planung von Arbeitsschritt
 - Offene DHCP-Konfigurationsfragen klären, insbesondere die Reservierung außerhalb des Verteilbereichs und die Nacharbeiten der Rolleninstallation.
 - Die Wiederherstellung aus der VM-Sicherung an einer Kopie erproben.
 - Die DHCP-Prüfungen in den Betriebscheck aufnehmen.
+- Die Erreichbarkeit und den erwarteten Inhalt der Nginx-Startseite nach dem Playbook-Lauf automatisiert prüfen.
 - Die DHCP-Dokumentation und neuere Prüfergebnisse für die Veröffentlichung aufbereiten.
 - Den Fernzugriff um RDP im Browser für `dc01` erweitern.
 - Die Zielarchitektur des Netzes festlegen und die vorhandene IPv6-Konfiguration untersuchen.

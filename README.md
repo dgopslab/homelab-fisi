@@ -19,7 +19,7 @@ Beide Server verwenden feste IPv4-Adressen. Die Konfiguration wurde unter Window
 
 Auf `dc01` habe ich die DHCP-Rolle eingerichtet, einen Bereich von `192.168.122.100` bis `192.168.122.199` angelegt und den Server in Active Directory autorisiert. Den DHCP-Abschnitt habe ich aus der gespeicherten libvirt-Netzdefinition entfernt und das virtuelle Netz anschließend neu gestartet.
 
-Die abschließende Kontrolle der laufenden Netzdefinition und der DHCP-Test mit einem Client stehen noch aus. Die Umstellung ist damit noch nicht vollständig verifiziert.
+Ich habe die DHCP-Bereichsoptionen für Gateway, DNS-Server und DNS-Suffix geprüft. Nach einem Neustart des DHCP-Dienstes meldete der Server eine erfolgreiche Autorisierung. Beide DHCP-Sicherheitsgruppen waren vorhanden. Ob ein Client tatsächlich eine Adresse erhält, habe ich noch nicht getestet.
 
 Für den Zugriff von unterwegs verwende ich Cloudflare Tunnel mit Cloudflare Access und die Cockpit-Weboberfläche. Den Zugriff vom Schulungsstandort habe ich getestet. Tailscale hatte ich zuvor ausprobiert; dort kam keine Verbindung zustande. Aufbau, Fehlersuche und Grenzen stehen in der [Fernzugriffsdokumentation](docs/06-fernzugriff-cloudflare.md).
 
@@ -87,9 +87,9 @@ Ich nutze einen KI-Assistenten für Erklärungen, die Planung von Arbeitsschritt
 
 ## Nächste Schritte
 
-- Die laufende libvirt-Netzdefinition nach der DHCP-Änderung kontrollieren.
+- Vor dem Client-Test prüfen, ob DHCP im laufenden libvirt-Netz deaktiviert ist.
 - Einen Windows-11-Client einrichten und die DHCP-Vergabe einschließlich Gateway, DNS-Einstellungen und Lease-Eintrag auf `dc01` testen.
-- Offene DHCP-Konfigurationsfragen klären, insbesondere die Reservierung außerhalb des Verteilbereichs und die Nacharbeiten der Rolleninstallation.
+- Nach dem nächsten Serverstart die DHCP-Autorisierung prüfen, die Warnungen 1056 und 10020 auswerten und die Reservierung außerhalb des Verteilbereichs klären.
 - Die Wiederherstellung aus der VM-Sicherung an einer Kopie erproben.
 - Die DHCP-Prüfungen in den Betriebscheck aufnehmen.
 - Die Erreichbarkeit und den erwarteten Inhalt der Nginx-Startseite nach dem Playbook-Lauf automatisiert prüfen.
